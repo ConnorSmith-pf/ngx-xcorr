@@ -51,4 +51,4 @@ Version 2 has breaking changes. Check this one first, because it changes results
 - **Result fields:** the `XCorr` type now declares `xcorr` and `xcorrMax`, the names always returned at runtime, instead of `xCorr` and `xCorrMax`.
 - **Dependencies:** Angular 22 and `buffer` are required. `cs-xcorr` and `dsp.js` are no longer needed.
 
-See the [changelog](https://github.com/ConnorSmith-pf/ngx-xcorr/blob/master/CHANGELOG.md) for details.
+See the [changelog](https://github.com/ConnorSmith-pf/ngx-xcorr/blob/main/CHANGELOG.md) for details.
