@@ -1,11 +1,12 @@
 {
   "name": "ngx-xcorr",
-  "version": "1.0.5",
-  "description": "cs-xcorr wrapper for Angular.",
+  "version": "2.0.0",
+  "description": "Cross-correlation of two signals for Angular, compatible with cs-xcorr.",
   "author": "Connor Smith <connor.github@gmail.com>",
   "license": "MIT",
   "repository": {
-    "url": "https://github.com/ConnorSmith-pf/ngx-xcorr"
+    "type": "git",
+    "url": "git+https://github.com/ConnorSmith-pf/ngx-xcorr.git"
   },
   "homepage": "https://github.com/ConnorSmith-pf/ngx-xcorr",
   "keywords": [
@@ -13,41 +14,40 @@
     "cs-xcorr",
     "cross-correlation"
   ],
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build ngx-xcorr --prod",
+    "build": "ng build ngx-xcorr",
     "build:publish": "npm run build && cd ./dist/ngx-xcorr && npm publish",
     "test": "ng test ngx-xcorr --watch=false",
-    "lint": "ng lint",
-    "e2e": "ng e2e"
+    "lint": "eslint ."
   },
   "peerDependencies": {
-    "cs-xcorr": "^1.0.1",
-    "dsp.js": "^1.0.1"
-  },
-  "dependencies": {
-    "tslib": "^2.2.0"
+    "@angular/core": "^22.0.0",
+    "buffer": "^6.0.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^0.1102.9",
-    "@angular/cli": "^11.2.9",
-    "@angular/compiler-cli": "^11.2.10",
-    "@angular/platform-browser-dynamic": "^11.2.10",
-    "@types/jasmine": "^3.6.9",
-    "@types/node": "^14.14.41",
-    "codelyzer": "^6.0.1",
-    "jasmine-core": "^3.7.1",
-    "jasmine-spec-reporter": "^7.0.0",
-    "karma": "^6.3.2",
-    "karma-chrome-launcher": "^3.1.0",
-    "karma-coverage": "^2.0.3",
-    "karma-jasmine": "^4.0.1",
-    "karma-jasmine-html-reporter": "^1.5.4",
-    "ng-packagr": "^11.2.4",
-    "protractor": "^7.0.0",
-    "ts-node": "^9.1.1",
-    "tslint": "^6.1.3",
-    "typescript": "^4.1.5"
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "^22.9.0",
+    "buffer": "^6.0.3",
+    "cs-xcorr": "^1.0.1",
+    "dsp.js": "^1.0.1",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.0.0"
   }
 }

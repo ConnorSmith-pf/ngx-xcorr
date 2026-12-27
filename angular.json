@@ -1,48 +1,38 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
   "projects": {
     "ngx-xcorr": {
       "projectType": "library",
-      "root": "src",
+      "root": "",
       "sourceRoot": "src",
-      "prefix": "",
+      "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "src/tsconfig.lib.json",
-            "project": "ng-package.json"
+            "tsConfig": "tsconfig.lib.json",
+            "outputPath": "dist/ngx-xcorr"
           },
           "configurations": {
-            "production": {
-              "project": "ng-package.json",
-              "tsConfig": "src/tsconfig.lib.prod.json"
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
             }
-          }
+          },
+          "defaultConfiguration": "production"
         },
         "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "main": "src/test.ts",
-            "tsConfig": "src/tsconfig.spec.json",
-            "karmaConfig": "src/karma.conf.js"
-          }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "src/tsconfig.lib.json",
-              "src/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
+            "tsConfig": "tsconfig.spec.json"
           }
         }
       }
     }
-  },
-  "defaultProject": "ngx-xcorr"
+  }
 }
